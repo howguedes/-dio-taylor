@@ -5,86 +5,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiz da weme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
   <main class="container">
 
-    <!-- Tela inicial -->
     <section id="start-screen" class="screen">
+      <div class="ornament" aria-hidden="true"></div>
       <h1>Quiz Taylor Swift</h1>
-      <p class="subtitle">Teste seus conhecimentos sobre aquela loira burra 
-        que trocou o HARRY STYLES pelo estranho do travis
+      <p class="subtitle">Cinco perguntas para provar o quanto você conhece a carreira da Taylor, de Reading a era pop.
       </p>
 
-      <input type="text" id="playerName" placeholder="Digite seu nome" />
-      <button onclick="startGame()">Começar Quiz</button>
+      <label class="field" for="playerName">
+        <span>Seu nome</span>
+        <input type="text" id="playerName" placeholder="Como devemos te chamar?" autocomplete="given-name"
+          maxlength="24" />
+      </label>
+      <p id="startError" class="error" role="alert"></p>
+
+      <button type="button" class="btn" onclick="startGame()">Começar quiz</button>
     </section>
 
-    <!-- Quiz -->
     <section id="quiz-screen" class="screen hidden">
-      <h1>Responda as perguntas</h1>
+      <header class="quiz-header">
+        <h1>Responda as perguntas</h1>
+        <div class="progress" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p id="progressText" class="progress-text">0 de 5 respondidas</p>
+      </header>
 
       <form id="quizForm">
 
-        <div class="question">
-          <p>1. Qual foi o primeiro álbum da Taylor Swift?</p>
+        <fieldset class="question">
+          <legend><span class="q-index">1</span>Qual foi o primeiro álbum da Taylor Swift?</legend>
           <div class="options">
-            <label><input type="radio" name="q1" value="Taylor Swift"> Taylor Swift</label>
-            <label><input type="radio" name="q1" value="Fearless"> Fearless</label>
-            <label><input type="radio" name="q1" value="Speak Now"> Speak Now</label>
+            <label><input type="radio" name="q1" value="Taylor Swift"><span>Taylor Swift</span></label>
+            <label><input type="radio" name="q1" value="Fearless"><span>Fearless</span></label>
+            <label><input type="radio" name="q1" value="Speak Now"><span>Speak Now</span></label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="question">
-          <p>2. Em que ano saiu o álbum “Red”?</p>
+        <fieldset class="question">
+          <legend><span class="q-index">2</span>Em que ano saiu o álbum “Red”?</legend>
           <div class="options">
-            <label><input type="radio" name="q2" value="2010"> 2010</label>
-            <label><input type="radio" name="q2" value="2012"> 2012</label>
-            <label><input type="radio" name="q2" value="2014"> 2014</label>
+            <label><input type="radio" name="q2" value="2010"><span>2010</span></label>
+            <label><input type="radio" name="q2" value="2012"><span>2012</span></label>
+            <label><input type="radio" name="q2" value="2014"><span>2014</span></label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="question">
-          <p>3. Qual dessas músicas NÃO é da Taylor Swift?</p>
+        <fieldset class="question">
+          <legend><span class="q-index">3</span>Qual dessas músicas NÃO é da Taylor Swift?</legend>
           <div class="options">
-            <label><input type="radio" name="q3" value="Love Story"> Love Story</label>
-            <label><input type="radio" name="q3" value="Style"> Style</label>
-            <label><input type="radio" name="q3" value="Someone Like You"> Someone Like You</label>
+            <label><input type="radio" name="q3" value="Love Story"><span>Love Story</span></label>
+            <label><input type="radio" name="q3" value="Style"><span>Style</span></label>
+            <label><input type="radio" name="q3" value="Someone Like You"><span>Someone Like You</span></label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="question">
-          <p>4. Qual álbum marcou a era pop?</p>
+        <fieldset class="question">
+          <legend><span class="q-index">4</span>Qual álbum marcou a era pop?</legend>
           <div class="options">
-            <label><input type="radio" name="q4" value="1989"> 1989</label>
-            <label><input type="radio" name="q4" value="Reputation"> Reputation</label>
-            <label><input type="radio" name="q4" value="Folklore"> Folklore</label>
+            <label><input type="radio" name="q4" value="1989"><span>1989</span></label>
+            <label><input type="radio" name="q4" value="Reputation"><span>Reputation</span></label>
+            <label><input type="radio" name="q4" value="Folklore"><span>Folklore</span></label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="question">
-          <p>5. Em que cidade Taylor Swift nasceu?</p>
+        <fieldset class="question">
+          <legend><span class="q-index">5</span>Em que cidade Taylor Swift nasceu?</legend>
           <div class="options">
-            <label><input type="radio" name="q5" value="Reading"> Reading</label>
-            <label><input type="radio" name="q5" value="Nashville"> Nashville</label>
-            <label><input type="radio" name="q5" value="Los Angeles"> Los Angeles</label>
+            <label><input type="radio" name="q5" value="Reading"><span>Reading</span></label>
+            <label><input type="radio" name="q5" value="Nashville"><span>Nashville</span></label>
+            <label><input type="radio" name="q5" value="Los Angeles"><span>Los Angeles</span></label>
           </div>
-        </div>
+        </fieldset>
 
-        <button type="submit">Enviar respostas</button>
+        <p id="quizError" class="error" role="alert"></p>
+        <button type="submit" class="btn">Enviar respostas</button>
       </form>
     </section>
 
-    <!-- Resultado -->
     <section id="result-screen" class="screen hidden">
       <h1>Resultado</h1>
 
       <div id="scoreBox" class="score-box"></div>
       <div id="rankingBox" class="ranking-box"></div>
 
-      <button onclick="restartGame()">Jogar novamente</button>
+      <button type="button" class="btn" onclick="restartGame()">Jogar novamente</button>
 
       <footer class="footer">
         <p>By Nicolly Guedes</p>
